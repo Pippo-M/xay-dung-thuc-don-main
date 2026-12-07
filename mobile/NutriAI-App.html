@@ -423,8 +423,12 @@ function emailLogin(em, pw, register, name){
   p.then(function(d){ U.form = null; U.authMode = 'login'; return onAuthed(d, 'email'); })
    .catch(function(e){
      U.busy = false;
-     if (!register && e.status === 401) U.loginErr = 'Sai email hoặc mật khẩu. Nếu trước đây bạn đăng nhập bằng Google, hãy bấm “Tiếp tục với Google”. Chưa có tài khoản thì chọn “Đăng ký”.';
-     else if (register && e.status === 409) U.loginErr = 'Email này đã có tài khoản. Hãy chọn “Đăng nhập”, hoặc dùng nút Google nếu tài khoản được tạo bằng Google.';
+     if (!register && e.status === 401) U.loginErr = window.NUTRIAI_NATIVE
+       ? 'Sai email hoặc mật khẩu. Chưa có tài khoản email thì chọn “Đăng ký”. Tài khoản chỉ đăng nhập Google cần dùng bản web.'
+       : 'Sai email hoặc mật khẩu. Nếu trước đây bạn đăng nhập bằng Google, hãy bấm “Tiếp tục với Google”. Chưa có tài khoản thì chọn “Đăng ký”.';
+     else if (register && e.status === 409) U.loginErr = window.NUTRIAI_NATIVE
+       ? 'Email này đã có tài khoản. Hãy chọn “Đăng nhập”. Tài khoản chỉ đăng nhập Google cần dùng bản web.'
+       : 'Email này đã có tài khoản. Hãy chọn “Đăng nhập”, hoặc dùng nút Google nếu tài khoản được tạo bằng Google.';
      else U.loginErr = e.message;
      render();
    });

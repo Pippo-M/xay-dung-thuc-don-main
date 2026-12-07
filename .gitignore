@@ -26,6 +26,7 @@ Thumbs.db
 # Mobile build outputs and signing material
 mobile/native/www/
 mobile/native/android/.gradle/
+mobile/native/android/.kotlin/
 mobile/native/android/local.properties
 mobile/native/android/**/build/
 mobile/native/ios/App/Pods/

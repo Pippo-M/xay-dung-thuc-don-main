@@ -1,0 +1,8 @@
+{
+  "appId": "com.pippom.nutriai",
+  "appName": "NutriAI",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "ios": { "contentInset": "never" },
+  "plugins": { "SplashScreen": { "launchAutoHide": true } }
+}

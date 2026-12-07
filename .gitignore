@@ -22,3 +22,18 @@ Thumbs.db
 # IDEs
 .vscode/
 .idea/
+
+# Mobile build outputs and signing material
+mobile/native/www/
+mobile/native/android/.gradle/
+mobile/native/android/local.properties
+mobile/native/android/**/build/
+mobile/native/ios/App/Pods/
+mobile/native/ios/App/build/
+mobile/native/ios/App/App/public/
+mobile/native/ios/App/CapApp-SPM/.build/
+mobile/native/artifacts/
+*.jks
+*.keystore
+*.p12
+*.mobileprovision

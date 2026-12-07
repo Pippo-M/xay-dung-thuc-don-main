@@ -399,6 +399,7 @@ function finishGoogle(user){
 /* Điện thoại: chuyển hẳn sang trang Google rồi quay lại (popup trên điện thoại hay bị mất liên lạc) */
 var IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 function googleLogin(){
+  if (window.NUTRIAI_NATIVE) { toast('Bản cài đặt này hỗ trợ đăng nhập email. Google cần cấu hình đăng nhập native riêng.'); return; }
   var auth = fbAuth();
   if (!auth) { toast('Chưa tải được Firebase, kiểm tra kết nối mạng'); return; }
   U.busy = true; U.loginErr = ''; render();
@@ -443,7 +444,10 @@ function exportExcel(key){
   fetch(ONLINE.api + '/api/export-excel', { method:'POST', headers:{ 'Content-Type':'application/json' },
       body: JSON.stringify({ meal_data:menuText(S.menus[key]), user_info:{ name:S.account.name || S.account.label, gender:p.gender, age:p.age, height:p.h, weight:p.w, disease:diseaseNames(p) || 'Không có' } }) })
     .then(function(r){ if (!r.ok) throw new Error('máy chủ không tạo được file'); return r.blob(); })
-    .then(function(b){ var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'Thuc_Don_NutriAI.xlsx'; document.body.appendChild(a); a.click(); a.remove(); toast('Đã tải Thuc_Don_NutriAI.xlsx'); })
+    .then(function(b){
+      if (window.NUTRIAI_NATIVE) return window.NUTRIAI_NATIVE.exportFile(b, 'Thuc_Don_NutriAI.xlsx');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'Thuc_Don_NutriAI.xlsx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000); toast('Đã tải Thuc_Don_NutriAI.xlsx');
+    })
     .catch(function(e){ toast('Xuất Excel thất bại: ' + e.message); });
 }
 /* Câu trả lời từ server có thể kèm hộp cảnh báo HTML của Lớp 1 phía server: bỏ HTML, giữ chữ */
@@ -1096,6 +1100,11 @@ app.addEventListener('submit', function(e){
 });
 app.addEventListener('input', function(e){ if (e.target.id === 'chat-in') U.chatDraft = e.target.value; });
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && U.sheet) { U.sheet = null; U.swapView = false; render(); } });
+document.addEventListener('nutriai-back', function(){
+  if (U.sheet) { U.sheet = null; U.swapView = false; render(); }
+  else if (U.tab !== 'today') { U.tab = 'today'; U.view = null; render(); }
+  else if (window.Capacitor) window.Capacitor.Plugins.App.minimizeApp();
+});
 
 S.chat = (S.chat || []).filter(function(m){ return m.k !== 'typing'; });
 applyTheme();
